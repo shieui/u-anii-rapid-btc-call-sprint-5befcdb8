@@ -10,6 +10,18 @@ const ENTRY =
 
 const OUT_DIR = "/output";
 const OUT_FILE = `${OUT_DIR}/entry.txt`;
+const MAX_CHARS = 160;
+
+// The gate requires 1–160 characters of non-whitespace text: fail loudly
+// rather than writing an entry the scorer would mark invalid.
+if (ENTRY.trim().length === 0) {
+  console.error("entry is empty or whitespace-only");
+  process.exit(1);
+}
+if (ENTRY.length > MAX_CHARS) {
+  console.error(`entry is ${ENTRY.length} chars, over the ${MAX_CHARS}-char cap`);
+  process.exit(1);
+}
 
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(OUT_FILE, ENTRY, "utf8");
